@@ -1,0 +1,23 @@
+services:
+  app:
+    build: .
+    container_name: sms-server
+    ports:
+      - "3333:3333"
+    environment:
+      - TZ=UTC
+      - NODE_ENV=${NODE_ENV:-production}
+      - PORT=${PORT:-3333}
+      - HOST=${HOST:-0.0.0.0}
+      - LOG_LEVEL=${LOG_LEVEL:-info}
+      - APP_KEY=${APP_KEY}
+      - APP_URL=${APP_URL:-http://0.0.0.0:3333}
+      - SESSION_DRIVER=${SESSION_DRIVER:-cookie}
+      - SMS_GATE_USERNAME=${SMS_GATE_USERNAME}
+      - SMS_GATE_PASSWORD=${SMS_GATE_PASSWORD}
+    volumes:
+      - sqlite-data:/app/tmp
+    restart: unless-stopped
+
+volumes:
+  sqlite-data:
